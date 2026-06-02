@@ -54,6 +54,6 @@ foreach ($plugins as $name => $plugin) {
     if ($previewRenderer) {
         // set PreviewRenderer for page layout in BE
         // https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/10.3/Feature-78450-IntroducePreviewRendererPattern.html
-        $GLOBALS['TCA']['tt_content']['types']['list']['previewRenderer'][$pluginSignature] = $previewRenderer;
+        $GLOBALS['TCA']['tt_content']['types'][$pluginSignature]['previewRenderer'] = $previewRenderer;
     }
 }
