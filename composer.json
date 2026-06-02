@@ -15,6 +15,7 @@
 		"typo3/cms-extbase": "^13.4",
 		"typo3/cms-fluid": "^13.4",
 		"typo3/cms-frontend": "^13.4",
+		"typo3/cms-install": "^13.4",
 		"uniolweb/uniollib": "dev-main"
 	},
 	"autoload": {
@@ -42,9 +43,9 @@
 	},
 	"require-dev": {
 		"friendsofphp/php-cs-fixer": "^3.0.2",
-		"phpstan/phpstan": "^1 || ^2",
-		"ssch/typo3-rector": "^2.6 || ^3",
-		"typo3/testing-framework": "^7 || ^8"
+		"phpstan/phpstan": "^2",
+		"ssch/typo3-rector": "^3",
+		"typo3/testing-framework": "^8"
 	},
 	"scripts": {
 		"cgl:check": [

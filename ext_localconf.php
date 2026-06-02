@@ -17,7 +17,9 @@ ExtensionUtility::configurePlugin(
     [
         BtexController::class => 'show',
 
-    ]
+    ],
+    [],
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
 
 // -----------------
