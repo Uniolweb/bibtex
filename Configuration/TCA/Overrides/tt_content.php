@@ -38,18 +38,17 @@ foreach ($plugins as $name => $plugin) {
     // add flexform
     $flexform = $plugin['flexform'] ?? '';
     if ($flexform) {
-        $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$pluginSignature] = 'pi_flexform';
+        \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', $pluginSignature, 'after:subheader');
         \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-            $pluginSignature,
-            'FILE:EXT:' . $extkey . '/Configuration/FlexForms/' . $flexform
+            '*',
+            'FILE:EXT:' . $extkey . '/Configuration/FlexForms/' . $flexform,
+            $pluginSignature
         );
     }
     // do not show "Record storage page" configuration for plugin in form
     // https://stackoverflow.com/questions/39386018/typo3-hide-plugin-mode-and-record-storage-page-in-a-plugin/39387488
     $excludeList = $plugin['excludelist'] ?? '';
     if ($excludeList) {
-        $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature]
-            = $excludeList;
     }
     $previewRenderer = $plugin['preview'] ?? '';
     if ($previewRenderer) {

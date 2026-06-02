@@ -35,7 +35,7 @@ class FetchContent
         return $contentResult;
     }
 
-    public function writeToCache(BibtexSettings $bibtexSettings, FetchContentResult $contentResult)
+    public function writeToCache(BibtexSettings $bibtexSettings, FetchContentResult $contentResult): void
     {
         // currently caches only metadata
         $this->bibtexCache->set($bibtexSettings->getUnifiedUrl(), $contentResult->getMetaData());
