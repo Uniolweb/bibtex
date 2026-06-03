@@ -247,7 +247,7 @@ class BibtexSettings
     public function getFileUrl(): string
     {
         if ($this->file) {
-            return $this->file->getPublicUrl();
+            return $this->file->getPublicUrl() ?: '';
         }
         return '';
     }
