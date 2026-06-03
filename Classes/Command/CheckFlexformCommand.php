@@ -108,9 +108,7 @@ class CheckFlexformCommand extends Command
         $queryBuilder->select('uid', 'pid', 'pi_flexform', 'header')
             ->from('tt_content')
             ->where(
-                $queryBuilder->expr()->eq('ctype', $queryBuilder->createNamedParameter('list')),
-                $queryBuilder->expr()->eq(
-                    'list_type',
+                $queryBuilder->expr()->eq('ctype',
                     $queryBuilder->createNamedParameter(self::PLUGIN_SIGNATURE)
                 )
             );

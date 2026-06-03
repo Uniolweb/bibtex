@@ -77,22 +77,13 @@ class DumpFlexformInfoCommand extends Command
         $this->output = $output;
         $this->io = new SymfonyStyle($input, $output);
 
-        //$this->fields = $input->getOption('output');
         $uid = $input->getOption('uid');
 
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable('tt_content')->createQueryBuilder();
-        /*$queryBuilder
-            ->getRestrictions()
-            ->removeAll()
-            ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
-        */
-        // todo: do a join with pages to exclude hidden pages
         $queryBuilder->select('uid', 'pid', 'pi_flexform', 'header')
             ->from('tt_content')
             ->where(
-                $queryBuilder->expr()->eq('ctype', $queryBuilder->createNamedParameter('list')),
-                $queryBuilder->expr()->eq(
-                    'list_type',
+                $queryBuilder->expr()->eq('ctype',
                     $queryBuilder->createNamedParameter(self::PLUGIN_SIGNATURE)
                 )
             );
@@ -145,8 +136,6 @@ class DumpFlexformInfoCommand extends Command
             }
 
             $style = 'uniol_' . $this->language;
-
-            //var_dump($settings);
 
             $bibtexSettings = BibtexSettings::initializeWithSettings($settings, $style);
             $fileType = $bibtexSettings->getFileType();
