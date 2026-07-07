@@ -3,15 +3,20 @@
 declare(strict_types=1);
 namespace Uniolweb\Bibtex\Service;
 
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
+use TYPO3\CMS\Core\Http\ApplicationType;
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
 use TYPO3\CMS\Core\Resource\FileRepository;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
 
+/**
+ * @deprecated This class is currently not used
+ */
 class FileService
 {
     protected ?FileRepository $fileRepository = null;
@@ -33,17 +38,14 @@ class FileService
     }
 
     /**
-     * @param string $table
-     * @param string $field
-     * @param int $uid
-     * @return array
+     * @deprecated This function is currently not used
      */
     public function getFileObjectsByRelations(string $table, string $field, int $uid): array
     {
-        if ($this->getEnvironmentMode() === 'FE') {
+        if ($this->isFrontend()) {
             return $this->fileRepository->findByRelation($table, $field, $uid);
         }
-        // workaround
+        // workaround for non-FE
         return $this->findByRelation($table, $field, $uid);
     }
 
@@ -59,6 +61,8 @@ class FileService
      *
      * @todo Remove this if https://forge.typo3.org/issues/61344 https://forge.typo3.org/issues/99442 is fixed (or
      * FileRepository::findByRelation() works in CLI mode
+     *
+     * @deprecated This function is currently not used
      */
     public function findByRelation(string $tableName, string $fieldName, int $uid): array
     {
@@ -113,14 +117,24 @@ class FileService
      * Function to return the current application type based on $GLOBALS['TSFE'].
      * This function can be mocked in unit tests to be able to test frontend behaviour.
      *
-     * @return string
-     *
-     * @see \TYPO3\CMS\Core\Resource\AbstractRepository::getEnvironmentMode()
-     *
-     * @todo handle this differently ?
+     * @return bool
      */
-    protected function getEnvironmentMode()
+    protected function isFrontend(?ServerRequestInterface $request = null): bool
     {
-        return ($GLOBALS['TSFE'] ?? null) instanceof TypoScriptFrontendController ? 'FE' : 'BE';
+        $request = $request ? $request : $this->getRequest();
+        if ($request
+            && ApplicationType::fromRequest($request)->isFrontend()
+        ) {
+            return true;
+        }
+        return false;
+    }
+
+    protected function getRequest(): ?ServerRequestInterface
+    {
+        if (($GLOBALS['TYPO3_REQUEST'] ?? null) instanceof ServerRequestInterface) {
+            return $GLOBALS['TYPO3_REQUEST'];
+        }
+        return null;
     }
 }

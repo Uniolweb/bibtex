@@ -19,7 +19,6 @@ use Uniolweb\Bibtex\Bibtex2Html\Service\Bibtex2HtmlService;
 use Uniolweb\Bibtex\Bibtex2Html\Service\FetchContent;
 use Uniolweb\Bibtex\Bibtex2Html\Service\FetchContentResult;
 use Uniolweb\Bibtex\Configuration\BibtexSettings;
-use Uniolweb\Bibtex\Service\FileService;
 
 /**
  * Make some basic checks for the Flexform in bibtex plugins
@@ -40,11 +39,13 @@ class CheckFlexformCommand extends Command
     // todo move the flexform functionality into a service
     protected ?FlexFormTools $flexformTools = null;
     protected ?FlexFormService $flexformService = null;
-    protected ?FileService $fileService = null;
     protected ?SiteFinder $siteFinder = null;
     protected ?Bibtex2HtmlService $bibtex2HtmlService = null;
     protected FetchContent $fetchContent;
 
+    /**
+     * @todo Use DI
+     */
     public function __construct()
     {
         parent::__construct(self::NAME);
@@ -52,7 +53,6 @@ class CheckFlexformCommand extends Command
         $this->fetchContent = GeneralUtility::makeInstance(FetchContent::class);
         $this->flexformTools = GeneralUtility::makeInstance(FlexFormTools::class);
         $this->flexformService = GeneralUtility::makeInstance(FlexFormService::class);
-        $this->fileService = GeneralUtility::makeInstance(FileService::class);
         $this->siteFinder = GeneralUtility::makeInstance(SiteFinder::class);
         $this->bibtex2HtmlService = GeneralUtility::makeInstance(Bibtex2HtmlService::class);
     }
