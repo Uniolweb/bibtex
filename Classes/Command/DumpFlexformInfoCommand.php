@@ -16,7 +16,6 @@ use TYPO3\CMS\Core\Service\FlexFormService;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Uniolweb\Bibtex\Configuration\BibtexSettings;
-use Uniolweb\Bibtex\Service\FileService;
 
 class DumpFlexformInfoCommand extends Command
 {
@@ -33,16 +32,17 @@ class DumpFlexformInfoCommand extends Command
     // todo move the flexform functionality into a service
     protected ?FlexFormTools $flexformTools = null;
     protected ?FlexFormService $flexformService = null;
-    protected ?FileService $fileService = null;
     protected ?SiteFinder $siteFinder = null;
 
+    /**
+     * @todo Use DI
+     */
     public function __construct()
     {
         parent::__construct(self::NAME);
 
         $this->flexformTools = GeneralUtility::makeInstance(FlexFormTools::class);
         $this->flexformService = GeneralUtility::makeInstance(FlexFormService::class);
-        $this->fileService = GeneralUtility::makeInstance(FileService::class);
         $this->siteFinder = GeneralUtility::makeInstance(SiteFinder::class);
     }
 
